@@ -1,0 +1,55 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  &__spinner {
+    border-radius: 50%;
+    border-style: solid;
+    border-color: var(--color-primary) transparent var(--color-primary) transparent;
+    animation: spin 1.2s linear infinite;
+  }
+  
+  // Size variants
+  &--small &__spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 2px;
+  }
+  
+  &--medium &__spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 3px;
+  }
+  
+  &--large &__spinner {
+    width: 4rem;
+    height: 4rem;
+    border-width: 4px;
+  }
+}
+
+// Spinner animation
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Fullscreen loader variant
+.loader--fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}

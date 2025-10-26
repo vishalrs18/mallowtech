@@ -1,0 +1,144 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.create-edit-user-form {
+  padding: $spacing-md 0;
+
+  .form-group {
+    margin-bottom: $spacing-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+
+    .required {
+      color: $color-error;
+    }
+  }
+
+  .form-input {
+    width: 100%;
+    font-size: $font-size-base;
+
+    &::placeholder {
+      color: $color-gray-400;
+    }
+  }
+
+  .error-message {
+    @include error-text(2, $font-size-sm);
+    margin-top: $spacing-xs;
+  }
+}
+
+.ant-modal {
+
+  .ant-modal-header {
+    padding: $spacing-md;
+    border-bottom: $border-width solid $border-color;
+
+    .ant-modal-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+
+  .ant-modal-body {
+    padding: $spacing-lg $spacing-xl;
+  }
+
+  .ant-modal-footer {
+    padding: $spacing-md $spacing-sm;
+    border-top: $border-width solid $border-color;
+
+    .ant-btn {
+      padding: $spacing-sm $spacing-sm;
+      font-size: $font-size-base;
+      border-radius: $border-radius-md;
+      @include transition(all);
+
+      &:hover {
+        transform: translateY(-1px);
+      }
+
+      &-default {
+        border-color: $border-color;
+        color: $color-text-secondary;
+
+        &:hover {
+          border-color: $color-primary;
+          color: $color-primary;
+        }
+      }
+
+      &-primary {
+        background-color: $color-primary;
+        border-color: $color-primary;
+
+        &:hover {
+          background-color: $color-primary-dark;
+          border-color: $color-primary-dark;
+        }
+      }
+    }
+  }
+
+  &.delete-user-modal {
+    .ant-modal-body {
+      padding: $spacing-sm;
+
+      p {
+        font-size: $font-size-base;
+        color: $color-text-primary;
+      }
+    }
+
+    .ant-modal-footer {
+      .ant-btn-primary {
+        background-color: $color-error;
+        border-color: $color-error;
+      }
+    }
+  }
+}
+
+.card-view-grid {
+  display: grid;
+  gap: $spacing-lg;
+  width: 100%;
+
+  grid-template-columns: 1fr;
+
+  @include respond-to(xs) {
+    grid-template-columns: 1fr;
+  }
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include respond-to(2xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,133 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.user-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: $spacing-xl;
+    min-width: 0;
+    position: relative;
+    @include transition(transform, box-shadow);
+
+    &__avatar {
+        margin-bottom: $spacing-lg;
+        position: relative;
+        width: 150px;
+        height: 150px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: $border-radius-full;
+            object-fit: cover;
+            border: 4px solid $color-white;
+            box-shadow: $shadow-sm;
+            @include transition(filter);
+        }
+    }
+
+    &__name {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        margin-bottom: $spacing-xs;
+        @include truncate;
+        width: 100%;
+        @include transition(filter);
+    }
+
+    &__email {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin: 0;
+        @include truncate;
+        width: 100%;
+        @include transition(filter);
+    }
+
+    &__actions {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: $spacing-md;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 10;
+        @include transition(opacity, visibility);
+    }
+
+    &__edit-btn,
+    &__delete-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: $border-radius-full;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        box-shadow: $shadow-md;
+        @include transition(transform);
+
+        &:hover {
+            transform: scale(1.1);
+        }
+
+        .anticon {
+            font-size: $font-size-xl;
+        }
+    }
+
+    &__edit-btn {
+        background-color: $color-primary;
+        color: $color-white;
+
+        &:hover {
+            background-color: $color-primary-dark;
+        }
+    }
+
+    &__delete-btn {
+        background-color: $color-error;
+        color: $color-white;
+
+        &:hover {
+            background-color: darken($color-error, 10%);
+        }
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-lg;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #b0a8a8;
+            border-radius: $border-radius-lg;
+            z-index: 1;
+            opacity: .3;
+        }
+
+        .user-card__avatar img {
+            filter: blur(2px) brightness(0.5);
+        }
+
+        .user-card__name,
+        .user-card__email {
+            filter: blur(2px) brightness(0.5);
+        }
+
+        .user-card__actions {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}

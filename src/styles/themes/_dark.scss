@@ -1,0 +1,41 @@
+@use '../abstracts/variables' as *;
+
+[data-theme="dark"] {
+  // Color scheme (adjusted for dark mode)
+  --color-primary: #{$color-primary-light};
+  --color-primary-light: #{lighten($color-primary, 10%)};
+  --color-primary-dark: #{$color-primary};
+  
+  --color-secondary: #{$color-secondary-light};
+  --color-secondary-light: #{lighten($color-secondary, 10%)};
+  --color-secondary-dark: #{$color-secondary};
+  
+  // Background colors
+  --color-background: #{$color-gray-900};
+  --color-surface: #{$color-gray-800};
+  --color-surface-elevated: #{$color-gray-700};
+  
+  // Text colors
+  --color-text-primary: #{$color-gray-50};
+  --color-text-secondary: #{$color-gray-300};
+  --color-text-tertiary: #{$color-gray-500};
+  
+  // Border colors
+  --color-border: #{$color-gray-700};
+  --color-border-hover: #{$color-gray-600};
+  
+  // Semantic colors (slightly adjusted for better contrast)
+  --color-success: #{lighten($color-success, 10%)};
+  --color-warning: #{lighten($color-warning, 10%)};
+  --color-error: #{lighten($color-error, 10%)};
+  --color-info: #{$color-primary-light};
+  
+  // Shadows (adjusted for dark mode)
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+  
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}

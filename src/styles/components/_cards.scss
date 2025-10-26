@@ -1,0 +1,30 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.card {
+  @include card;
+  @include transition(transform, box-shadow);
+  
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+  
+  &__header {
+    @include heading($font-size-xl);
+    margin-bottom: $spacing-md;
+  }
+  
+  &__body {
+    @include body-text;
+  }
+  
+  &__footer {
+    margin-top: $spacing-lg;
+    padding-top: $spacing-md;
+    border-top: $border-width solid $border-color;
+  }
+  
+  &--elevated {
+    box-shadow: $shadow-xl;
+  }
+}

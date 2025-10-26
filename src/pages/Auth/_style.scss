@@ -1,0 +1,35 @@
+@use '../../styles/abstracts/mixins' as *;
+@use '../../styles/abstracts/variables' as *;
+@import "../../styles/utilities/helpers";
+
+.auth-card {
+    @include content-center;
+    max-width: 50vw;
+
+    &__header {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__body {
+        form {
+            @include flex-column;
+        }
+        .input-wrapper {
+            @extend .mb-md;
+        }
+        .ant-input-affix-wrapper {
+            @extend .mb-xs;
+
+            .ant-btn {
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            &:hover {
+                border-color: $color-primary;
+            }
+        }
+    }
+}

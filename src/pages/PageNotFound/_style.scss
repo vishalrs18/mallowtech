@@ -1,0 +1,60 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+@import "../../styles/utilities/helpers";
+
+.page-not-found {
+    @include flex-center;
+    padding: $spacing-xl 5%;
+    position: relative;
+    overflow: hidden;
+    @extend .fill-height;
+
+    &__content {
+        position: relative;
+        z-index: $z-index-dropdown;
+        text-align: center;
+        max-width: 600px;
+        color: $color-black;
+    }
+
+    &__illustration {
+        position: relative;
+        margin-bottom: $spacing-xl;
+
+        .error-number {
+            font-size: 10rem;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-tight;
+            margin-bottom: $spacing-md;
+            color: $color-gray-900;
+
+            @include respond-to(md) {
+                font-size: 6rem;
+            }
+        }
+    }
+
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        margin-bottom: $spacing-md;
+
+        @include respond-to(md) {
+            font-size: $font-size-2xl;
+        }
+    }
+
+    &__description {
+        font-size: $font-size-lg;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-2xl;
+        opacity: 0.95;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-md;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

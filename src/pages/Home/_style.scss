@@ -1,0 +1,95 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+@import '../../styles/utilities/helpers';
+
+.home {
+  width: 100%;
+  // min-height: 100vh;
+  overflow-x: hidden;
+  @extend .fill-height;
+}
+
+// Hero Section
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3xl;
+  padding: $spacing-3xl 5%;
+  min-height: 80vh;
+  @include content-center;
+
+  // background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  // color: $color-white;
+
+  @include respond-to(md) {
+    flex-direction: column;
+    text-align: center;
+    padding: $spacing-3xl 5%;
+  }
+
+  &__content {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  &__title {
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-lg;
+    line-height: $line-height-tight;
+
+    @include respond-to(md) {
+      font-size: $font-size-4xl;
+    }
+
+    .highlight {
+      background: linear-gradient(to right, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  &__description {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-2xl;
+    opacity: 0.95;
+  }
+
+  &__cta {
+    display: flex;
+    gap: $spacing-md;
+
+    @include respond-to(md) {
+      justify-content: center;
+    }
+
+    @include respond-to(sm) {
+      flex-direction: column;
+    }
+  }
+
+  &__image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__placeholder {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: $border-radius-xl;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: float 3s ease-in-out infinite;
+
+    @include respond-to(md) {
+      width: 300px;
+      height: 300px;
+    }
+  }
+}
